@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+  <radialGradient id="fundus" cx="50%" cy="50%" r="60%">
+    <stop offset="0" stop-color="#D4683A"/>
+    <stop offset="0.6" stop-color="#B8481F"/>
+    <stop offset="1" stop-color="#6E2510"/>
+  </radialGradient>
+  <radialGradient id="discg" cx="45%" cy="45%" r="60%">
+    <stop offset="0" stop-color="#FFF1C9"/>
+    <stop offset="0.7" stop-color="#F3C56E"/>
+    <stop offset="1" stop-color="#D9953E"/>
+  </radialGradient>
+  <radialGradient id="lesion" cx="50%" cy="50%" r="55%">
+    <stop offset="0" stop-color="#FBF0D0"/>
+    <stop offset="0.75" stop-color="#F2DFA9"/>
+    <stop offset="1" stop-color="#E7C98A" stop-opacity="0.7"/>
+  </radialGradient>
+  <clipPath id="c"><rect width="1024" height="1024" rx="224" ry="224"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+  <rect width="1024" height="1024" fill="#002856"/>
+  <circle cx="512" cy="512" r="452" fill="url(#fundus)"/>
+  <!-- vessels -->
+  <g fill="none" stroke="#7A1E0E" stroke-width="18" stroke-linecap="round" opacity="0.85">
+    <path d="M560 512 C 470 440, 380 420, 230 300"/>
+    <path d="M560 512 C 470 590, 380 610, 230 730"/>
+    <path d="M560 512 C 650 430, 720 380, 800 240"/>
+    <path d="M560 512 C 650 600, 720 650, 800 790"/>
+    <path d="M560 512 C 500 512, 440 512, 300 500" stroke-width="12"/>
+  </g>
+  <g fill="none" stroke="#B9452A" stroke-width="8" stroke-linecap="round" opacity="0.9">
+    <path d="M560 512 C 475 445, 385 425, 240 305"/>
+    <path d="M560 512 C 475 585, 385 605, 240 725"/>
+    <path d="M560 512 C 645 435, 715 385, 795 245"/>
+    <path d="M560 512 C 645 595, 715 645, 795 785"/>
+  </g>
+  <ellipse cx="737" cy="505" rx="46" ry="23" transform="rotate(-2 737 505)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="674" cy="658" rx="38" ry="26" transform="rotate(52 674 658)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="539" cy="698" rx="38" ry="23" transform="rotate(96 539 698)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="380" cy="603" rx="39" ry="24" transform="rotate(153 380 603)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="377" cy="417" rx="45" ry="25" transform="rotate(207 377 417)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="541" cy="339" rx="49" ry="24" transform="rotate(264 541 339)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="658" cy="365" rx="41" ry="28" transform="rotate(304 658 365)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="856" cy="575" rx="54" ry="29" transform="rotate(12 856 575)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="744" cy="729" rx="45" ry="27" transform="rotate(50 744 729)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="590" cy="808" rx="49" ry="31" transform="rotate(84 590 808)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="441" cy="780" rx="57" ry="32" transform="rotate(114 441 780)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="316" cy="691" rx="52" ry="33" transform="rotate(144 316 691)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="268" cy="496" rx="59" ry="27" transform="rotate(183 268 496)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="297" cy="350" rx="47" ry="30" transform="rotate(212 297 350)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="403" cy="249" rx="56" ry="31" transform="rotate(239 403 249)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="628" cy="227" rx="55" ry="31" transform="rotate(283 628 227)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="760" cy="290" rx="57" ry="34" transform="rotate(312 760 290)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="853" cy="424" rx="45" ry="32" transform="rotate(343 853 424)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="599" cy="907" rx="54" ry="34" transform="rotate(84 599 907)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="399" cy="882" rx="50" ry="28" transform="rotate(113 399 882)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="188" cy="694" rx="50" ry="30" transform="rotate(154 188 694)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="163" cy="379" rx="49" ry="32" transform="rotate(199 163 379)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="355" cy="147" rx="61" ry="35" transform="rotate(241 355 147)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="609" cy="113" rx="54" ry="36" transform="rotate(277 609 113)" fill="url(#lesion)" opacity="0.95"/>
+<ellipse cx="886" cy="294" rx="51" ry="29" transform="rotate(326 886 294)" fill="url(#lesion)" opacity="0.95"/>
+  <!-- optic disc -->
+  <ellipse cx="560" cy="512" rx="70" ry="82" fill="url(#discg)"/>
+  <ellipse cx="552" cy="508" rx="28" ry="34" fill="#F7D98C" opacity="0.9"/>
+</g>
+</svg>
