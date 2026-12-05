@@ -95,6 +95,11 @@ button:disabled{opacity:.5;cursor:default}
 .ledger .c{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
 .note{background:var(--mono-bg);border:1px solid var(--line);border-radius:6px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;margin:0 0 10px}
 .foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:18px}
+.install{display:none;margin:0 24px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:0 6px 6px 0;background:var(--panel);font-size:14px;color:var(--text);align-items:center;gap:12px}
+.install.show{display:flex}
+.install span{flex:1}
+.install button{padding:6px 12px;font-size:13px}
+.install .dismiss{background:transparent;color:var(--muted);border-color:transparent;padding:6px 8px}
 .empty{color:var(--muted);font-size:14px;padding:30px 0}
 @media (prefers-reduced-motion:no-preference){.chip{transition:background .15s}}
 </style>
@@ -105,6 +110,8 @@ button:disabled{opacity:.5;cursor:default}
   <p>Enter the findings per eye and the current therapy. The decision is per patient. Nothing is stored: the data disappear when the page is closed. A synthesis of retrospective evidence, not a guideline and not a medical device. Educational tool for ophthalmologists: it does not replace clinical judgement and must not be used to decide on a patient without direct examination.</p>
   <p style="font-size:12px;margin-top:4px">Francesco Pichi, MD, University of Toronto. Version of 5 December 2026. Sources and limitations at the bottom of the result.</p>
 </header>
+
+<div class="install" id="install"><span id="installText"></span><button id="installBtn" style="display:none">Install</button><button class="dismiss" id="installDismiss" aria-label="Dismiss">Close</button></div>
 
 <main>
 <div class="inputs">
@@ -617,6 +624,38 @@ document.getElementById("copyod").addEventListener("click",function(){
 })();
 </script>
 <script>
+(function(){
+  var box=document.getElementById('install'), txt=document.getElementById('installText'),
+      btn=document.getElementById('installBtn'), dis=document.getElementById('installDismiss');
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var dismissed=false; try{dismissed=localStorage.getItem('bscr_install_dismissed')==='1';}catch(e){}
+  if(standalone||dismissed) return;
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)&&!window.MSStream;
+  var android=/Android/.test(ua);
+  var deferred=null;
+  function show(t){txt.textContent=t;box.classList.add('show');}
+  if(ios){
+    show('Install this page as an app: tap Share, then "Add to Home Screen". Works offline afterwards.');
+  }else if(android){
+    show('Install this page as an app: open the browser menu and choose "Install app". Works offline afterwards.');
+  }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e;
+    show('Install this page as an app. Works offline afterwards.');
+    btn.style.display='inline-block';
+  });
+  btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){box.classList.remove('show');deferred=null;});
+  });
+  dis.addEventListener('click',function(){
+    box.classList.remove('show');
+    try{localStorage.setItem('bscr_install_dismissed','1');}catch(e){}
+  });
+  window.addEventListener('appinstalled',function(){box.classList.remove('show');});
+})();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
