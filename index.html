@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,6 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Birdshot">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="bscr_icon_180.png">
 <link rel="icon" type="image/svg+xml" href="bscr_icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,114 +102,114 @@ button:disabled{opacity:.5;cursor:default}
 <body>
 <header>
   <h1>Birdshot stepladder</h1>
-  <p>Inserisci i reperti per occhio e la terapia in corso. La decisione è per paziente. Nulla viene salvato: alla chiusura della pagina i dati spariscono. Sintesi di evidenza retrospettiva, non una linea guida e non un dispositivo medico. Strumento educativo per oftalmologi: non sostituisce il giudizio clinico e non va usato per decidere su un paziente senza valutazione diretta.</p>
-  <p style="font-size:12px;margin-top:4px">Francesco Pichi, MD, University of Toronto. Versione del 12 novembre 2026. Fonti e limiti in fondo al risultato.</p>
+  <p>Enter the findings per eye and the current therapy. The decision is per patient. Nothing is stored: the data disappear when the page is closed. A synthesis of retrospective evidence, not a guideline and not a medical device. Educational tool for ophthalmologists: it does not replace clinical judgement and must not be used to decide on a patient without direct examination.</p>
+  <p style="font-size:12px;margin-top:4px">Francesco Pichi, MD, University of Toronto. Version of 5 December 2026. Sources and limitations at the bottom of the result.</p>
 </header>
 
 <main>
 <div class="inputs">
 
 <section>
-  <h2>Paziente</h2>
+  <h2>Patient</h2>
   <div class="grid">
     <label>HLA-A29
-      <select id="hla"><option value="pos">positivo</option><option value="neg">negativo</option><option value="pending">in attesa</option></select></label>
-    <label>Mesi dalla diagnosi
+      <select id="hla"><option value="pos">positive</option><option value="neg">negative</option><option value="pending">pending</option></select></label>
+    <label>Months since diagnosis
       <input type="number" id="months_dx" min="0" step="1" value="12"></label>
-    <label>Ritardo sintomi-prima terapia oltre 24 mesi
-      <select id="delay24"><option value="n">no</option><option value="y">sì</option></select></label>
-    <label>Masquerade escluse (linfoma, infezione)
-      <select id="masq"><option value="na">non pertinente</option><option value="y">sì</option><option value="n">no</option></select></label>
-    <label>Prednisone attuale, mg al giorno
+    <label>Symptom-to-first-treatment delay over 24 months
+      <select id="delay24"><option value="n">no</option><option value="y">yes</option></select></label>
+    <label>Masquerades excluded (lymphoma, infection)
+      <select id="masq"><option value="na">not applicable</option><option value="y">yes</option><option value="n">no</option></select></label>
+    <label>Current prednisone, mg per day
       <input type="number" id="pred" min="0" step="0.5" value="0"></label>
-    <label>Mesi di quiescenza documentata senza steroide
+    <label>Months of documented steroid-free quiescence
       <input type="number" id="qmonths" min="0" step="1" value="0"></label>
-    <label>ICGA precedente disponibile per confronto
-      <select id="icga_prior"><option value="y">sì</option><option value="n">no</option></select></label>
-    <label>Paziente disponibile a salire di terapia
-      <select id="willing"><option value="y">sì</option><option value="und">da discutere</option><option value="n">no</option></select></label>
-    <label>Pseudofachico
-      <select id="pseudo"><option value="n">no</option><option value="y">sì</option></select></label>
+    <label>Prior ICGA available for comparison
+      <select id="icga_prior"><option value="y">yes</option><option value="n">no</option></select></label>
+    <label>Patient willing to escalate therapy
+      <select id="willing"><option value="y">yes</option><option value="und">to be discussed</option><option value="n">no</option></select></label>
+    <label>Pseudophakic
+      <select id="pseudo"><option value="n">no</option><option value="y">yes</option></select></label>
   </div>
 </section>
 
 <section>
-  <h2>Terapia convenzionale in corso</h2>
+  <h2>Current conventional therapy</h2>
   <div class="grid">
-    <label>Primo agente
-      <select id="imt"><option value="none">nessuno</option><option value="mmf">micofenolato</option><option value="mtx">metotrexato</option><option value="aza">azatioprina</option><option value="csa">ciclosporina</option><option value="tac">tacrolimus</option></select></label>
-    <label>Dose attuale (testo libero)
-      <input type="text" id="imt_dose" placeholder="es. 2 g al giorno"></label>
-    <label>A dose massima tollerata
-      <select id="imt_max"><option value="y">sì</option><option value="n">no</option></select></label>
-    <label>Mesi su questo agente a questa dose
+    <label>First agent
+      <select id="imt"><option value="none">none</option><option value="mmf">mycophenolate</option><option value="mtx">methotrexate</option><option value="aza">azathioprine</option><option value="csa">cyclosporine</option><option value="tac">tacrolimus</option></select></label>
+    <label>Current dose (free text)
+      <input type="text" id="imt_dose" placeholder="e.g. 2 g daily"></label>
+    <label>At maximum tolerated dose
+      <select id="imt_max"><option value="y">yes</option><option value="n">no</option></select></label>
+    <label>Months on this agent at this dose
       <input type="number" id="imt_months" min="0" step="1" value="0"></label>
-    <label>Secondo agente convenzionale
-      <select id="imt2"><option value="none">nessuno</option><option value="csa">ciclosporina</option><option value="mmf">micofenolato</option><option value="tac">tacrolimus</option><option value="mtx">metotrexato</option></select></label>
-    <label>Mesi sul secondo agente
+    <label>Second conventional agent
+      <select id="imt2"><option value="none">none</option><option value="csa">cyclosporine</option><option value="mmf">mycophenolate</option><option value="tac">tacrolimus</option><option value="mtx">methotrexate</option></select></label>
+    <label>Months on the second agent
       <input type="number" id="imt2_months" min="0" step="1" value="0"></label>
   </div>
 </section>
 
 <section>
-  <h2>Biologico in corso</h2>
+  <h2>Current biologic</h2>
   <div class="grid">
-    <label>Farmaco
-      <select id="bio"><option value="none">nessuno</option><option value="ada2">adalimumab ogni 2 settimane</option><option value="ada1">adalimumab settimanale</option><option value="ifx">infliximab</option><option value="tcz">tocilizumab</option><option value="aba">abatacept</option></select></label>
-    <label>Mesi sul biologico
+    <label>Drug
+      <select id="bio"><option value="none">none</option><option value="ada2">adalimumab every 2 weeks</option><option value="ada1">adalimumab weekly</option><option value="ifx">infliximab</option><option value="tcz">tocilizumab</option><option value="aba">abatacept</option></select></label>
+    <label>Months on the biologic
       <input type="number" id="bio_months" min="0" step="1" value="0"></label>
-    <label>Livello di valle
-      <select id="bio_level"><option value="unk">non dosato</option><option value="low">basso</option><option value="ok">adeguato</option><option value="high">alto</option></select></label>
-    <label>Anticorpi anti-farmaco
-      <select id="bio_ab"><option value="unk">non dosati</option><option value="neg">assenti</option><option value="pos">presenti</option></select></label>
+    <label>Trough level
+      <select id="bio_level"><option value="unk">not measured</option><option value="low">low</option><option value="ok">adequate</option><option value="high">high</option></select></label>
+    <label>Anti-drug antibodies
+      <select id="bio_ab"><option value="unk">not measured</option><option value="neg">absent</option><option value="pos">present</option></select></label>
   </div>
-  <p class="hint">Per infliximab, "basso" significa trough sotto il range del laboratorio. Per adalimumab la finestra più citata è 2.9-5.8 µg per mL con effetto tetto sopra 8.</p>
+  <p class="hint">For infliximab, "low" means a trough below the laboratory range. For adalimumab the most cited window is 2.9-5.8 µg per mL with a ceiling effect above 8.</p>
 </section>
 
 <section>
-  <h2>Reperti per occhio</h2>
+  <h2>Findings per eye</h2>
   <div class="eyes">
-    <div class="eye" id="eye-od"><h3>Occhio destro</h3></div>
-    <div class="eye" id="eye-os"><h3>Occhio sinistro</h3></div>
+    <div class="eye" id="eye-od"><h3>Right eye</h3></div>
+    <div class="eye" id="eye-os"><h3>Left eye</h3></div>
   </div>
-  <p class="hint">Score ICGA su scala 0-20 (Angiography Scoring for Uveitis Working Group, grezzo). Se usi il duale di Herbort su 40, dividi per due.</p>
+  <p class="hint">ICGA score on a 0-20 scale (Angiography Scoring for Uveitis Working Group, raw). If you use the Herbort dual score out of 40, divide by two.</p>
 </section>
 
 <div class="toolbar">
-  <button id="run">Calcola il passo successivo</button>
-  <button class="secondary" id="reset">Azzera</button>
-  <button class="secondary" id="copyod">Copia OD in OS</button>
+  <button id="run">Calculate next step</button>
+  <button class="secondary" id="reset">Reset</button>
+  <button class="secondary" id="copyod">Copy OD to OS</button>
 </div>
 </div>
 
 <aside class="result" id="result">
-  <div class="empty">Compila i campi e premi "Calcola il passo successivo".</div>
+  <div class="empty">Fill in the fields and press "Calculate next step".</div>
 </aside>
 </main>
 
-<button class="fab" id="fab">Vai al risultato</button>
+<button class="fab" id="fab">Go to result</button>
 
 <script>
 (function(){
 "use strict";
 
 var EYE_FIELDS = [
-  ["ac","Cellule in camera anteriore (SUN)","sel",["0","0.5","1","2","3","4"]],
-  ["vh","Haze vitreale (SUN)","sel",["0","0.5","1","2","3","4"]],
-  ["pap","Papillite clinica","yn"],
-  ["fa_disc","FA, leakage papillare","yn"],
-  ["fa_vasc","FA, vasculite dei grossi vasi","yn"],
-  ["fa_mac","FA, leakage dei piccoli vasi maculari","yn"],
-  ["icga","Score ICGA, 0-20","num",{min:0,max:20,step:1}],
-  ["dots","Dark dots ICGA","sel2",[["none","assenti"],["stable","presenti, stabili rispetto al precedente"],["new","nuovi o aumentati"],["noprior","presenti, nessun precedente"]]],
-  ["cme","CME all'OCT","yn"],
+  ["ac","Anterior chamber cells (SUN)","sel",["0","0.5","1","2","3","4"]],
+  ["vh","Vitreous haze (SUN)","sel",["0","0.5","1","2","3","4"]],
+  ["pap","Clinical papillitis","yn"],
+  ["fa_disc","FA, disc leakage","yn"],
+  ["fa_vasc","FA, large vessel vasculitis","yn"],
+  ["fa_mac","FA, macular small vessel leakage","yn"],
+  ["icga","ICGA score, 0-20","num",{min:0,max:20,step:1}],
+  ["dots","ICGA dark dots","sel2",[["none","absent"],["stable","present, stable versus prior"],["new","new or increased"],["noprior","present, no prior study"]]],
+  ["cme","CME on OCT","yn"],
   ["cmt","CMT, um","num",{min:0,step:1}],
-  ["dls","Doppia lamina o materiale sottoretinico","yn"],
-  ["cct","Spessore coroideale centrale EDI, um","num",{min:0,step:1}],
-  ["rnfl","RNFL sopra il limite normativo","yn"],
-  ["md","Campo visivo, MD dB","num",{step:0.1}],
-  ["psd","Campo visivo, PSD dB","num",{min:0,step:0.1}],
-  ["rpe","Atrofia EPR maculare in FA o FAF","yn"]
+  ["dls","Double layer sign or subretinal material","yn"],
+  ["cct","Central choroidal thickness EDI, um","num",{min:0,step:1}],
+  ["rnfl","RNFL above normative limit","yn"],
+  ["md","Visual field, MD dB","num",{step:0.1}],
+  ["psd","Visual field, PSD dB","num",{min:0,step:0.1}],
+  ["rpe","Macular RPE atrophy on FA or FAF","yn"]
 ];
 
 function buildEye(id, pfx){
@@ -220,7 +221,7 @@ function buildEye(id, pfx){
     var el;
     if(f[2]==="yn"){
       el=document.createElement("select");
-      [["n","no"],["y","sì"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];el.appendChild(op);});
+      [["n","no"],["y","yes"]].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];el.appendChild(op);});
     }else if(f[2]==="sel"){
       el=document.createElement("select");
       f[3].forEach(function(v){var op=document.createElement("option");op.value=v;op.textContent=v+"+".replace("0+","0");if(v==="0")op.textContent="0";el.appendChild(op);});
@@ -324,38 +325,38 @@ function assess(){
   var triple = onBio && convCount>=2;
 
   // ---- chips
-  R.chips.push({t: retinaActive?"Retina attiva":"Retina quieta", c: retinaActive?"on":"ok"});
-  R.chips.push({t: choroidActive?"Coroide attiva":(choroidIndet?"Coroide indeterminata":"Coroide quieta"), c: choroidActive?"on":(choroidIndet?"q":"ok")});
-  R.chips.push({t: vitActive?"Vitreo attivo":"Vitreo quieto", c: vitActive?"on":"ok"});
-  R.chips.push({t: "Domini di rischio "+domains+" su 5"+(d1full?", nervo ottico completo":""), c: highRisk?"on":"ok"});
-  R.chips.push({t: "Livello terapeutico "+(tier===0?"0, nessuna terapia":tier===2?"2, un convenzionale":tier===3?"3, due convenzionali":(triple?"4 piu tripla":"4, biologico")), c:""});
+  R.chips.push({t: retinaActive?"Retina active":"Retina quiet", c: retinaActive?"on":"ok"});
+  R.chips.push({t: choroidActive?"Choroid active":(choroidIndet?"Choroid indeterminate":"Choroid quiet"), c: choroidActive?"on":(choroidIndet?"q":"ok")});
+  R.chips.push({t: vitActive?"Vitreous active":"Vitreous quiet", c: vitActive?"on":"ok"});
+  R.chips.push({t: "Risk domains "+domains+" of 5"+(d1full?", optic nerve complete":""), c: highRisk?"on":"ok"});
+  R.chips.push({t: "Therapy tier "+(tier===0?"0, no therapy":tier===2?"2, one conventional":tier===3?"3, two conventional":(triple?"4 plus triple":"4, biologic")), c:""});
 
   // ---- hard stops
   if(any("dls")){
-    R.stops.push({t:"Doppia lamina o materiale sottoretinico", x:"Questo reperto segnala una neovascolarizzazione coroideale, non infiammazione. Nel 18 per cento dei pazienti BSCR si trova una doppia lamina e in 11 su 15 occhi con imaging aggiuntivo corrisponde a CNV. Percorso OCTA, FA e anti-VEGF. Non è un bersaglio per l'escalation immunosoppressiva.", c:CIT.marchese});
+    R.stops.push({t:"Double layer sign or subretinal material", x:"This finding points to choroidal neovascularisation, not inflammation. A double layer sign is found in 18 percent of BSCR patients and in 11 of 15 eyes with additional imaging it corresponds to CNV. OCTA, FA and anti-VEGF pathway. It is not a target for immunosuppressive escalation.", c:CIT.marchese});
     R.noteLines.push("Double layer sign or subretinal hyperreflective material noted on OCT. This is treated as possible choroidal neovascularisation rather than inflammatory activity and is not a target for immunosuppressive escalation; OCTA and anti-VEGF pathway to be pursued ("+CIT.marchese+").");
   }
   if(P.masq==="n" && vitActive && !retinaActive && (tier>0)){
-    R.stops.push({t:"Masquerade non escluse", x:"Cellule vitreali con FA quieta in un paziente immunosoppresso è la presentazione del linfoma intraoculare e della riattivazione infettiva. Escludere prima di qualsiasi escalation.", c:""});
+    R.stops.push({t:"Masquerades not excluded", x:"Vitreous cells with a quiet FA in an immunosuppressed patient is the presentation of intraocular lymphoma and of infectious reactivation. Exclude before any escalation.", c:""});
     R.noteLines.push("Vitreous cells with a quiet fluorescein angiogram under immunosuppression. Masquerade syndromes including intraocular lymphoma and infectious reactivation have not yet been excluded and take priority over any change in immunosuppression.");
   }
   if(P.hla==="neg"){
-    R.gates.push({t:"HLA-A29 negativo", x:"La diagnosi di BSCR con HLA-A29 negativo è eccezionale. Verificare il metodo di tipizzazione (falsi negativi con test anticorpali) e la diagnosi differenziale prima di applicare la scala.", c:""});
+    R.gates.push({t:"HLA-A29 negative", x:"BSCR with negative HLA-A29 is exceptional. Check the typing method (false negatives with antibody-based tests) and the differential diagnosis before applying the ladder.", c:""});
   }else if(P.hla==="pending"){
-    R.gates.push({t:"HLA-A29 in attesa", x:"La stratificazione è provvisoria fino al risultato.", c:""});
+    R.gates.push({t:"HLA-A29 pending", x:"Stratification is provisional until the result is back.", c:""});
   }
 
   // ---- gates that apply whenever escalation is on the table
   function escalationGates(){
     if(choroidIndet && !retinaActive && !vitActive){
-      R.gates.push({t:"Dark dots senza ICGA precedente", x:"Senza confronto seriale non si distingue attività da cicatrice. Dopo anni di terapia l'ICGA contiene HDD attivi e ipofluorescenza atrofica sovrapposti. Ripetere ICGA a 3-6 mesi o seguire la CCT in EDI prima di salire.", c:""});
+      R.gates.push({t:"Dark dots without a prior ICGA", x:"Without serial comparison activity cannot be told from scar. After years of treatment the ICGA holds active HDDs and atrophic hypofluorescence side by side. Repeat ICGA at 3-6 months or follow CCT on EDI before escalating.", c:""});
       R.noteLines.push("Hypofluorescent dots on ICGA without a prior study for comparison. Active lesions cannot be distinguished from atrophic scars on a single frame; serial ICGA or central choroidal thickness trend is required before attributing activity.");
     }
     if(choroidOnly){
-      R.gates.push({t:"Attività solo coroideale", x:"Nessuno studio dimostra che sopprimere gli HDD in un paziente per il resto quiescente migliori il campo visivo a 10 anni. L'evidenza indiretta è l'atrofia coroideale nei trattati tardi (161 contro 288 um). Decisione condivisa.", c:"Skvortsova, Eye 2017"});
+      R.gates.push({t:"Choroid-only activity", x:"No study shows that suppressing HDDs in an otherwise quiescent patient improves the visual field at 10 years. The indirect evidence is choroidal atrophy in late-treated patients (161 versus 288 um). Shared decision.", c:"Skvortsova, Eye 2017"});
     }
     if(P.willing==="n"){
-      R.gates.push({t:"Il paziente non accetta l'escalation", x:"Documentare la discussione. Sorveglianza con campo visivo ed ERG ogni 6 mesi, ICGA e CCT, e rivalutare se compaiono CME, vasculite o progressione campimetrica.", c:""});
+      R.gates.push({t:"Patient declines escalation", x:"Document the discussion. Surveillance with visual field and ERG every 6 months, ICGA and CCT, and reassess if CME, vasculitis or perimetric progression appear.", c:""});
       R.noteLines.push("The patient has declined escalation of therapy after discussion of risks and benefits. Surveillance with visual field and ERG every 6 months, with ICGA and choroidal thickness, and reassessment if macular oedema, retinal vasculitis or perimetric progression appear.");
     }
   }
@@ -363,24 +364,24 @@ function assess(){
   // ---- decision
   if(!anyActive){
     if(tier===0){
-      R.stage = domains===0 ? "Osservazione" : "Sorveglianza stretta";
-      R.sub = "Nessuna attività in nessun compartimento, nessuna terapia in corso.";
-      R.recs.push({t:"Monitoraggio", x:"Campo visivo ed ERG ogni 6 mesi, OCT con CCT, FA e ICGA a 6-12 mesi. Il 15 per cento dei pazienti ha un decorso benigno; il paziente indolente che perde campo è quello da non perdere.", c:CIT.lages+"; "+CIT.touh});
+      R.stage = domains===0 ? "Observation" : "Close surveillance";
+      R.sub = "No activity in any compartment, no current therapy.";
+      R.recs.push({t:"Monitoring", x:"Visual field and ERG every 6 months, OCT with CCT, FA and ICGA at 6-12 months. Fifteen percent of patients run a benign course; the indolent patient losing field is the one not to miss.", c:CIT.lages+"; "+CIT.touh});
       R.noteLines.push("No activity in the retinal, choroidal or vitreous compartment and no current therapy. Surveillance with visual field and ERG every 6 months, OCT with central choroidal thickness, and FA plus ICGA at 6 to 12 months ("+CIT.lages+").");
     }else{
       if(P.qmonths>=24 && P.pred===0){
-        R.stage="Tapering";
-        R.sub="Quiescente da almeno 24 mesi senza steroide.";
-        R.recs.push({t:"Ridurre un agente alla volta", x:"ICGA 3 mesi dopo ogni riduzione. Remissione drug-free sostenuta nel 24.5-26.5 per cento. Recidiva dopo sospensione con picco precoce a 18 mesi (38.3 per cento) e tardivo a 3.3 anni, senza plateau.", c:CIT.crowell+"; "+CIT.you+"; "+CIT.fardeau});
+        R.stage="Taper";
+        R.sub="Quiescent for at least 24 months without steroid.";
+        R.recs.push({t:"Reduce one agent at a time", x:"ICGA 3 months after each reduction. Sustained drug-free remission in 24.5-26.5 percent. Relapse after discontinuation has an early peak at 18 months (38.3 percent) and a late one at 3.3 years, with no plateau.", c:CIT.crowell+"; "+CIT.you+"; "+CIT.fardeau});
         R.noteLines.push("Quiescent in both compartments for "+P.qmonths+" months on steroid free immunosuppression. Criteria for taper are met. Plan is to reduce one agent at a time with ICGA 3 months after each step. Sustained drug free remission is achieved in roughly one patient in four and relapse after discontinuation shows an early peak at 18 months and a late peak at a median of 3.3 years without plateau, so surveillance continues indefinitely ("+CIT.crowell+"; "+CIT.you+").");
       }else{
-        R.stage="Continuare la terapia";
-        R.sub="Quiescente ma non ancora ai criteri di tapering ("+P.qmonths+" mesi su 24"+(P.pred>0?", prednisone "+P.pred+" mg":"")+").";
-        if(P.pred>0) R.recs.push({t:"Completare lo steroid-sparing", x:"Prednisone a 7.5 mg o meno entro 6 mesi e sospeso entro 12-24. Decrementi di 1 mg al mese sotto i 7.5.", c:CIT.crowell});
-        R.recs.push({t:"Mantenere e monitorare", x:"Campo visivo ed ERG ogni 6 mesi. Quiescenza a 1 anno nel 39 per cento, a 3 anni nel 71, a 5 nel 78: il controllo richiede anni.", c:CIT.you});
+        R.stage="Continue therapy";
+        R.sub="Quiescent but not yet at taper criteria ("+P.qmonths+" of 24 months"+(P.pred>0?", prednisone "+P.pred+" mg":"")+").";
+        if(P.pred>0) R.recs.push({t:"Complete the steroid sparing", x:"Prednisone at 7.5 mg or less by 6 months and stopped by 12-24. Decrements of 1 mg per month below 7.5.", c:CIT.crowell});
+        R.recs.push({t:"Maintain and monitor", x:"Visual field and ERG every 6 months. Quiescence at 1 year in 39 percent, at 3 years in 71, at 5 in 78: control takes years.", c:CIT.you});
         R.noteLines.push("Quiescent on current therapy for "+P.qmonths+" months. Taper criteria require at least 24 months of steroid free quiescence and are not yet met. Current regimen continued with visual field and ERG every 6 months ("+CIT.you+").");
       }
-      if(choroidIndet) R.gates.push({t:"Dark dots senza ICGA precedente", x:"Classificati come indeterminati. Confronto seriale alla prossima ICGA.", c:""});
+      if(choroidIndet) R.gates.push({t:"Dark dots without a prior ICGA", x:"Classified as indeterminate. Serial comparison at the next ICGA.", c:""});
     }
     return finish(R, E, P, {retina:retinaActive,chor:choroidActive,vit:vitActive,domains:domains,highRisk:highRisk,tier:tier});
   }
@@ -390,22 +391,22 @@ function assess(){
 
   if(tier===0){
     if(unilateral && !highRisk){
-      R.stage="Terapia locale"; R.sub="Coinvolgimento funzionale unilaterale, basso rischio.";
-      R.recs.push({t:"Triamcinolone sub-Tenon 40 mg", x:"Terapia sistemica differita. Campo visivo a 3 mesi: se non si normalizza, sistemica. Il 15 per cento resta controllato così, ma 5 su 8 falliscono entro una media di 23 mesi. La vasculite retinica non risponde alla via periculare.", c:CIT.lages});
+      R.stage="Local therapy"; R.sub="Unilateral functional involvement, low risk.";
+      R.recs.push({t:"Sub-Tenon triamcinolone 40 mg", x:"Systemic therapy deferred. Visual field at 3 months: if it does not normalise, go systemic. Fifteen percent stay controlled this way, but 5 of 8 fail within a mean of 23 months. Retinal vasculitis does not respond to the periocular route.", c:CIT.lages});
       R.noteLines.push("Unilateral functional involvement without high risk features. Sub-Tenon triamcinolone 40 mg with systemic therapy deferred and visual field repeated at 3 months; systemic therapy if the field does not normalise. In the reference series 5 of 8 patients managed this way needed systemic therapy within a mean of 23 months ("+CIT.lages+").");
     }else{
-      R.stage = highRisk ? "Step 1 piu Step 3" : "Step 1 piu Step 2";
-      R.sub = highRisk ? "Alto rischio: induzione con ingresso diretto in combinazione duale." : "Induzione con monoterapia steroid-sparing contestuale.";
-      R.recs.push({t:"Induzione", x:"Prednisone 1 mg per kg al giorno per 1 mese, poi tapering. Lo steroid-sparing si inizia alla stessa visita. Target 7.5 mg a 6 mesi, sospensione mediana 2 anni.", c:CIT.goup+"; "+CIT.crowell});
+      R.stage = highRisk ? "Step 1 plus Step 3" : "Step 1 plus Step 2";
+      R.sub = highRisk ? "High risk: induction with direct entry into dual combination." : "Induction with concurrent single-agent steroid sparing.";
+      R.recs.push({t:"Induction", x:"Prednisone 1 mg per kg per day for 1 month, then taper. The steroid-sparing agent starts at the same visit. Target 7.5 mg at 6 months, median discontinuation 2 years.", c:CIT.goup+"; "+CIT.crowell});
       if(highRisk){
-        R.recs.push({t:"Ciclosporina 3 mg per kg piu micofenolato 1 g due volte al giorno", x:"Controllo completo nel 67.4 per cento a 12 mesi, vitreite a zero nell'81.6 per cento. Non riduce il CME (p 0.32). Anomalie renali in 21 per cento, trough CsA sotto 100 ng per mL.", c:CIT.cerv});
+        R.recs.push({t:"Cyclosporine 3 mg per kg plus mycophenolate 1 g twice daily", x:"Complete control in 67.4 percent at 12 months, vitritis at zero in 81.6 percent. Does not reduce CME (p 0.32). Renal abnormalities in 21 percent, CsA trough below 100 ng per mL.", c:CIT.cerv});
         R.noteLines.push("High risk stratification at baseline ("+domainText(d1m,d2,d3,d4,d5)+"). Induction with prednisone 1 mg per kg daily for 1 month then taper, with dual steroid sparing therapy started at the same visit: cyclosporine A 3 mg per kg daily plus mycophenolate mofetil 1 g twice daily. Papillitis, papillary leakage, raised RNFL and low mean deviation at baseline predict failure of single agent first line therapy ("+CIT.goup+"; "+CIT.maleki+"); the combination achieved complete control in 67.4 percent at 12 months ("+CIT.cerv+").");
       }else{
-        var first = cmeAny ? "Micofenolato 2 g al giorno, oppure ciclosporina se il CME domina" : "Micofenolato 2 g al giorno";
-        R.recs.push({t:first, x:"Miglior tollerabilità (eventi avversi 20.6 per cento). Escalation a 2.5-3 g necessaria nel 58.5 per cento. Per il CME la ciclosporina ha OR 2.59 contro 1.98 degli antimetaboliti; l'interferone avrebbe OR 4.35 ma non è praticabile in Ontario.", c:CIT.fardeau+"; "+CIT.crowell});
+        var first = cmeAny ? "Mycophenolate 2 g daily, or cyclosporine if CME dominates" : "Mycophenolate 2 g daily";
+        R.recs.push({t:first, x:"Best tolerability (adverse events 20.6 percent). Escalation to 2.5-3 g needed in 58.5 percent. For CME cyclosporine has OR 2.59 against 1.98 for antimetabolites; interferon would have OR 4.35 but is not available in Ontario.", c:CIT.fardeau+"; "+CIT.crowell});
         R.noteLines.push("Low risk stratification at baseline ("+domains+" of 5 domains). Induction with prednisone 1 mg per kg daily for 1 month then taper, with mycophenolate mofetil 2 g daily started at the same visit; dose escalation to 2.5 to 3 g is anticipated in more than half of patients ("+CIT.crowell+"). Mycophenolate carries the most favourable tolerability of the first line options ("+CIT.fardeau+").");
       }
-      R.recs.push({t:"Rivalutazione a 6 mesi", x:"FA, ICGA, campo visivo. Fallimento se attività a dose massima tollerata e prednisone che non scende sotto 10 mg. Non prima di 3 mesi, non oltre 9.", c:CIT.goup});
+      R.recs.push({t:"Reassess at 6 months", x:"FA, ICGA, visual field. Failure if activity persists at maximum tolerated dose and prednisone will not fall below 10 mg. Not before 3 months, not beyond 9.", c:CIT.goup});
     }
     return finish(R,E,P,{retina:retinaActive,chor:choroidActive,vit:vitActive,domains:domains,highRisk:highRisk,tier:tier});
   }
@@ -414,29 +415,29 @@ function assess(){
     var agent = P.imt, months = P.imt_months;
     var lastAgentMonths = tier===3 ? Math.min(P.imt_months, P.imt2_months) : P.imt_months;
     if(P.imt==="mtx" || P.imt2==="mtx"){
-      R.stage="Sostituire il metotrexato"; R.sub="Attività persistente con MTX nel regime.";
-      R.recs.push({t:"Metotrexato verso micofenolato 2 g al giorno", x:"In BSCR il MTX è l'agente associato alla dose di prednisone più alta, 15.6 mg al giorno, pari al prednisone da solo. Evidenza BSCR-specifica quasi assente (3 su 85 in Crowell). Il FAST trial suggerisce equivalenza fuori dalla BSCR, quindi è un'evidenza debole in entrambe le direzioni.", c:CIT.fardeau+"; "+CIT.crowell});
+      R.stage="Replace methotrexate"; R.sub="Persistent activity with MTX in the regimen.";
+      R.recs.push({t:"Methotrexate to mycophenolate 2 g daily", x:"In BSCR methotrexate is the agent associated with the highest prednisone dose, 15.6 mg daily, the same as prednisone alone. BSCR-specific evidence is almost absent (3 of 85 in Crowell). The FAST trial suggests equivalence outside BSCR, so the evidence is weak in both directions.", c:CIT.fardeau+"; "+CIT.crowell});
       R.noteLines.push("Persistent activity on a methotrexate containing regimen. Methotrexate is the agent associated with the highest maintenance prednisone requirement in birdshot, 15.6 mg daily ("+CIT.fardeau+"). Plan is to switch methotrexate to mycophenolate mofetil 2 g daily and reassess with ICGA at 6 months.");
-      if(highVit) R.recs.push({t:"Ponte", x:"Con cellule 2+ il micofenolato impiega 3-6 mesi. Prednisone breve o sub-Tenon secondo l'asimmetria. Evitare il desametasone intravitreale: recidiva OR 7.18.", c:CIT.fardeau});
+      if(highVit) R.recs.push({t:"Bridge", x:"With 2+ cells mycophenolate takes 3-6 months. Short prednisone or sub-Tenon depending on asymmetry. Avoid intravitreal dexamethasone: relapse OR 7.18.", c:CIT.fardeau});
     }else if(!P.imt_max){
-      R.stage="Ottimizzare la dose"; R.sub="Il fallimento si dichiara a dose massima tollerata, non prima.";
-      var doseTxt = agent==="mmf" ? "Micofenolato a 2.5-3 g al giorno (escalation necessaria nel 58.5 per cento)." : agent==="csa" ? "Ciclosporina fino a 5 mg per kg se tollerata, trough sotto 100 ng per mL." : agent==="aza" ? "Azatioprina 2-2.5 mg per kg." : "Portare a dose piena.";
-      R.recs.push({t:"Dose piena prima di ogni altra mossa", x:doseTxt, c:CIT.crowell});
+      R.stage="Optimise the dose"; R.sub="Failure is declared at maximum tolerated dose, not before.";
+      var doseTxt = agent==="mmf" ? "Mycophenolate to 2.5-3 g daily (escalation needed in 58.5 percent)." : agent==="csa" ? "Cyclosporine up to 5 mg per kg if tolerated, trough below 100 ng per mL." : agent==="aza" ? "Azathioprine 2-2.5 mg per kg." : "Bring to full dose.";
+      R.recs.push({t:"Full dose before any other move", x:doseTxt, c:CIT.crowell});
       R.noteLines.push("Active disease on "+agentName(agent)+" below maximum tolerated dose. Treatment failure is declared only at maximum tolerated dose; the dose is escalated first and the patient reassessed at 3 to 6 months ("+CIT.crowell+").");
     }else if(lastAgentMonths<3){
-      R.stage="Attendere"; R.sub="Meno di 3 mesi a dose massima.";
-      R.recs.push({t:"Rivalutare a 3-6 mesi", x:"Probabilità cumulativa di vitreite zero in combinazione: 42 per cento a 3 mesi, 50 a 6, 68 a 9, 82 a 12. Giudicare prima è prematuro.", c:CIT.cerv});
+      R.stage="Wait"; R.sub="Less than 3 months at maximum dose.";
+      R.recs.push({t:"Reassess at 3-6 months", x:"Cumulative probability of zero vitritis on combination: 42 percent at 3 months, 50 at 6, 68 at 9, 82 at 12. Judging earlier is premature.", c:CIT.cerv});
       R.noteLines.push("Active disease on "+regimenName(P)+" at maximum dose for "+lastAgentMonths+" months. Too early to declare failure; reassessment at 3 to 6 months with FA, ICGA and visual field ("+CIT.cerv+").");
     }else if(lastAgentMonths<6 && P.pred<=10){
-      R.stage="Rivalutare a 6 mesi"; R.sub="Tra 3 e 6 mesi, prednisone a 10 mg o meno.";
-      R.recs.push({t:"Completare la finestra", x:"Se a 6 mesi persiste attività o il prednisone non scende sotto 10 mg, dichiarare fallimento.", c:CIT.goup});
+      R.stage="Reassess at 6 months"; R.sub="Between 3 and 6 months, prednisone at 10 mg or less.";
+      R.recs.push({t:"Complete the window", x:"If activity persists at 6 months or prednisone will not fall below 10 mg, declare failure.", c:CIT.goup});
       R.noteLines.push("Active disease on "+regimenName(P)+" at "+lastAgentMonths+" months with prednisone at or below 10 mg. Reassessment at 6 months; failure is declared if activity persists at maximum tolerated dose with prednisone above 10 mg daily ("+CIT.goup+").");
     }else if(tier===2){
-      R.stage="Step 3"; R.sub="Fallimento della monoterapia: aggiungere il secondo convenzionale.";
-      var add = (agent==="csa"||agent==="tac") ? "Aggiungere micofenolato 1 g due volte al giorno" : "Aggiungere ciclosporina 2.5-3 mg per kg";
-      R.recs.push({t:add, x:"Combinazione: controllo completo 67.4 per cento a 12 mesi, vitreite a zero 81.6 per cento, leakage ridotto (p 0.0039). Non riduce il CME (p 0.32).", c:CIT.cerv});
-      if(cmeAny||P.pred>10) R.recs.push({t:"Se il driver è CME o steroide-dipendenza", x:"La combinazione non tratta il CME. Valutare direttamente lo Step 4 con tocilizumab (prednisone 5.0 mg, recidiva CME OR 0.06).", c:CIT.goup+"; "+CIT.fardeau});
-      R.noteLines.push("Failure of single agent therapy with "+agentName(agent)+" at maximum tolerated dose for "+lastAgentMonths+" months. Plan is dual conventional therapy, "+(add.indexOf("micofenolato")>=0?"adding mycophenolate mofetil 1 g twice daily":"adding cyclosporine A 2.5 to 3 mg per kg daily")+": the combination achieved complete control of inflammation in 67.4 percent at 12 months ("+CIT.cerv+")."+(cmeAny||P.pred>10?" Because macular oedema or steroid dependence is a driver and the combination does not treat macular oedema, tocilizumab is the alternative if control is not reached ("+CIT.goup+").":""));
+      R.stage="Step 3"; R.sub="Single-agent failure: add the second conventional agent.";
+      var add = (agent==="csa"||agent==="tac") ? "Add mycophenolate 1 g twice daily" : "Add cyclosporine 2.5-3 mg per kg";
+      R.recs.push({t:add, x:"Combination: complete control 67.4 percent at 12 months, vitritis at zero 81.6 percent, leakage reduced (p 0.0039). Does not reduce CME (p 0.32).", c:CIT.cerv});
+      if(cmeAny||P.pred>10) R.recs.push({t:"If the driver is CME or steroid dependence", x:"The combination does not treat CME. Consider Step 4 directly with tocilizumab (prednisone 5.0 mg, CME relapse OR 0.06).", c:CIT.goup+"; "+CIT.fardeau});
+      R.noteLines.push("Failure of single agent therapy with "+agentName(agent)+" at maximum tolerated dose for "+lastAgentMonths+" months. Plan is dual conventional therapy, "+(add.indexOf("mycophenolate")>=0?"adding mycophenolate mofetil 1 g twice daily":"adding cyclosporine A 2.5 to 3 mg per kg daily")+": the combination achieved complete control of inflammation in 67.4 percent at 12 months ("+CIT.cerv+")."+(cmeAny||P.pred>10?" Because macular oedema or steroid dependence is a driver and the combination does not treat macular oedema, tocilizumab is the alternative if control is not reached ("+CIT.goup+").":""));
     }else{
       // tier 3 failure -> biologic by driver
       biologicByDriver(R,P,{retina:retinaActive,chor:choroidActive,vit:vitActive,cme:cmeAny,choroidOnly:choroidOnly});
@@ -447,23 +448,23 @@ function assess(){
   // tier 4: on biologic
   var backboneWeak = (convCount===0) || P.imt==="mtx" || !P.imt_max;
   var windowMonths = {ada2:6, ada1:6, ifx:4, tcz:12, aba:12}[P.bio];
-  var bioName = {ada2:"adalimumab ogni 2 settimane", ada1:"adalimumab settimanale", ifx:"infliximab", tcz:"tocilizumab", aba:"abatacept"}[P.bio];
+  var bioName = {ada2:"adalimumab every 2 weeks", ada1:"weekly adalimumab", ifx:"infliximab", tcz:"tocilizumab", aba:"abatacept"}[P.bio];
   var bioEn = {ada2:"adalimumab every 2 weeks", ada1:"weekly adalimumab", ifx:"infliximab", tcz:"tocilizumab", aba:"abatacept"}[P.bio];
 
   if(backboneWeak){
-    R.stage="Correggere il backbone convenzionale"; R.sub="Prima di attribuire il fallimento al biologico.";
-    var why = convCount===0 ? "Biologico in monoterapia. " : P.imt==="mtx" ? "Metotrexato nel regime: in BSCR è l'agente con la dose di prednisone più alta (15.6 mg). " : "Convenzionale sotto dose massima. ";
-    R.recs.push({t:"Micofenolato 2 g al giorno a fianco del biologico", x:why+"La coroidite risponde all'immunosoppressione convenzionale; è la retina che resiste. Gli spot ICG non discriminano chi richiederà biologici (80 contro 86 per cento).", c:CIT.goup+"; "+CIT.maleki+"; "+CIT.fardeau});
+    R.stage="Fix the conventional backbone"; R.sub="Before attributing failure to the biologic.";
+    var why = convCount===0 ? "Biologic in monotherapy. " : P.imt==="mtx" ? "Methotrexate in the regimen: in BSCR it is the agent with the highest prednisone dose (15.6 mg). " : "Conventional agent below maximum dose. ";
+    R.recs.push({t:"Mycophenolate 2 g daily alongside the biologic", x:why+"Choroiditis responds to conventional immunosuppression; it is the retina that resists. ICG spots do not discriminate who will need biologics (80 versus 86 percent).", c:CIT.goup+"; "+CIT.maleki+"; "+CIT.fardeau});
     R.noteLines.push("Active disease on "+bioEn+" with an inadequate conventional backbone ("+(convCount===0?"no conventional agent":P.imt==="mtx"?"methotrexate":"conventional agent below maximum dose")+"). Before attributing failure to the biologic the backbone is corrected with mycophenolate mofetil 2 g daily, since choroidal inflammation responds to conventional immunosuppression and ICGA activity does not discriminate patients who will need biologics ("+CIT.goup+"; "+CIT.maleki+"). Reassess with ICGA at 6 months.");
-    if(highVit) R.recs.push({t:"Ponte", x:"Con cellule 2+ servono 3-6 mesi al micofenolato. Prednisone breve o sub-Tenon. Non desametasone intravitreale (recidiva OR 7.18).", c:CIT.fardeau});
+    if(highVit) R.recs.push({t:"Bridge", x:"With 2+ cells mycophenolate needs 3-6 months. Short prednisone or sub-Tenon. Not intravitreal dexamethasone (relapse OR 7.18).", c:CIT.fardeau});
     return finish(R,E,P,{retina:retinaActive,chor:choroidActive,vit:vitActive,domains:domains,highRisk:highRisk,tier:tier});
   }
 
   if(P.bio_months<windowMonths){
-    R.stage="Attendere la finestra del farmaco"; R.sub=bioName+" da "+P.bio_months+" mesi, finestra "+windowMonths+".";
-    var wtxt = P.bio==="ifx" ? "Mediana al controllo 125 giorni; 32 per cento a 100 giorni, 68 a 150." : (P.bio==="ada2"||P.bio==="ada1") ? "78.6 per cento dei responder entro 6 mesi, altro 11.9 entro 12. Livello di valle e anticorpi a 12 settimane." : P.bio==="tcz" ? "Effetto retinico a 12 mesi; nessun effetto coroideale dimostrato." : "Endpoint del trial a 12 mesi.";
-    R.recs.push({t:"Non giudicare ancora", x:wtxt, c:P.bio==="ifx"?CIT.art:(P.bio==="tcz"?CIT.berlin:(P.bio==="aba"?CIT.schau:CIT.eular))});
-    if((P.bio==="ada2"||P.bio==="ada1") && P.bio_level==="unk") R.recs.push({t:"Dosaggio a 12 settimane", x:"Il 56.7 per cento è sottoesposto nelle prime 26 settimane. Livello subterapeutico a 12 settimane predice il fallimento a 52.", c:CIT.eular});
+    R.stage="Wait for the drug window"; R.sub=bioName+" for "+P.bio_months+" months, window "+windowMonths+".";
+    var wtxt = P.bio==="ifx" ? "Median time to control 125 days; 32 percent at 100 days, 68 at 150." : (P.bio==="ada2"||P.bio==="ada1") ? "78.6 percent of responders within 6 months, a further 11.9 within 12. Trough level and antibodies at 12 weeks." : P.bio==="tcz" ? "Retinal effect at 12 months; no choroidal effect demonstrated." : "Trial endpoint at 12 months.";
+    R.recs.push({t:"Do not judge yet", x:wtxt, c:P.bio==="ifx"?CIT.art:(P.bio==="tcz"?CIT.berlin:(P.bio==="aba"?CIT.schau:CIT.eular))});
+    if((P.bio==="ada2"||P.bio==="ada1") && P.bio_level==="unk") R.recs.push({t:"Level at 12 weeks", x:"56.7 percent are underexposed in the first 26 weeks. A subtherapeutic level at 12 weeks predicts failure at 52.", c:CIT.eular});
     R.noteLines.push("Active disease on "+bioEn+" after "+P.bio_months+" months, within the drug specific window of "+windowMonths+" months before efficacy can be judged. "+(P.bio==="ifx"?"Median time to control with infliximab is 125 days ("+CIT.art+").":"")+" Reassessment at the end of the window"+((P.bio==="ada2"||P.bio==="ada1")?" with adalimumab trough level and antibodies at 12 weeks":"")+".");
     return finish(R,E,P,{retina:retinaActive,chor:choroidActive,vit:vitActive,domains:domains,highRisk:highRisk,tier:tier});
   }
@@ -471,48 +472,48 @@ function assess(){
   // beyond window: TDM logic
   if(P.bio==="ada2"||P.bio==="ada1"||P.bio==="ifx"){
     if(P.bio_level==="unk"){
-      R.stage="Dosare prima di decidere"; R.sub="Livello di valle con reflex anticorpale.";
-      R.recs.push({t:"Trough e anticorpi anti-farmaco", x:"Assenza di anticorpi non significa esposizione adeguata. Non responder 3.0 contro 11.8 ug per mL. Senza il livello non si distingue fallimento farmacocinetico da farmacodinamico.", c:CIT.tdm});
+      R.stage="Measure before deciding"; R.sub="Trough level with reflex antibodies.";
+      R.recs.push({t:"Trough and anti-drug antibodies", x:"Absence of antibodies does not mean adequate exposure. Non-responders 3.0 versus 11.8 ug per mL. Without the level, pharmacokinetic and pharmacodynamic failure cannot be told apart.", c:CIT.tdm});
       R.noteLines.push("Active disease on "+bioEn+" beyond the efficacy window. Trough level and anti drug antibodies are requested before any change in therapy, since pharmacokinetic and pharmacodynamic failure require different responses ("+CIT.tdm+").");
       return finish(R,E,P,{retina:retinaActive,chor:choroidActive,vit:vitActive,domains:domains,highRisk:highRisk,tier:tier});
     }
     if(P.bio_level==="low"){
       if(P.bio==="ifx"){
-        R.stage="Escalation di infliximab"; R.sub="Livello basso: il farmaco ha spazio di manovra.";
-        R.recs.push({t:"10 mg per kg o intervallo a 4 settimane", x:"Nella coorte BSCR 2 dei 3 pazienti con infiammazione in terapia hanno riottenuto il controllo dopo aumento della dose.", c:CIT.art});
-        if(P.bio_ab==="pos") R.recs.push({t:"Anticorpi presenti", x:"Mantenere il micofenolato a dose piena per sopprimerli; se l'escalation fallisce, switch di classe.", c:""});
+        R.stage="Infliximab escalation"; R.sub="Low level: the drug has room to move.";
+        R.recs.push({t:"10 mg per kg or 4-week interval", x:"In the BSCR cohort 2 of 3 patients with breakthrough inflammation regained control after dose increase.", c:CIT.art});
+        if(P.bio_ab==="pos") R.recs.push({t:"Antibodies present", x:"Keep mycophenolate at full dose to suppress them; if escalation fails, switch class.", c:""});
         R.noteLines.push("Active disease on infliximab with a low trough level"+(P.bio_ab==="pos"?" and anti infliximab antibodies":"")+". Dose escalation to 10 mg per kg or interval shortening to 4 weeks; in the birdshot cohort 2 of 3 patients with breakthrough inflammation regained control after dose increase ("+CIT.art+").");
       }else if(P.bio_ab==="pos"){
-        R.stage="Immunogenicità"; R.sub="Livello basso con anticorpi.";
-        R.recs.push({t:"Switch probabile, settimanale non escluso", x:"Con anticorpi neutralizzanti (livello 6 ug per mL o meno) lo switch a infliximab ha dato remissione nel 40 per cento. L'escalation settimanale resta efficace in una parte dei pazienti con anticorpi (serie pediatrica UK 2026).", c:CIT.tdm});
+        R.stage="Immunogenicity"; R.sub="Low level with antibodies.";
+        R.recs.push({t:"Switch likely, weekly not excluded", x:"With neutralising antibodies (level 6 ug per mL or less) the switch to infliximab gave remission in 40 percent. Weekly escalation remains effective in some antibody-positive patients (UK paediatric series 2026).", c:CIT.tdm});
         R.noteLines.push("Active disease on "+bioEn+" with a low trough level and anti adalimumab antibodies, consistent with immunogenic failure. Switch of class to infliximab is the more likely option (remission in 40 percent in the reference cohort), with weekly escalation as an alternative that remains effective in some antibody positive patients ("+CIT.tdm+").");
       }else{
-        R.stage="Adalimumab settimanale"; R.sub="Livello basso senza anticorpi: fallimento di esposizione.";
-        R.recs.push({t:"Passare a 40 mg ogni settimana", x:"Successo 52-71 per cento a 6-12 mesi. Il predittore di successo è la vasculite retinica attiva (HR 3.73). Nessuno studio ha stratificato per ICGA.", c:CIT.pillar+"; "+CIT.tdm});
+        R.stage="Weekly adalimumab"; R.sub="Low level without antibodies: exposure failure.";
+        R.recs.push({t:"Move to 40 mg every week", x:"Success 52-71 percent at 6-12 months. The predictor of success is active retinal vasculitis (HR 3.73). No study has stratified by ICGA.", c:CIT.pillar+"; "+CIT.tdm});
         R.noteLines.push("Active disease on adalimumab every 2 weeks with a low trough level and no anti drug antibodies, consistent with pharmacokinetic failure. Escalation to weekly dosing, which achieved treatment success in 52 to 71 percent at 6 to 12 months with active retinal vasculitis as the main predictor of success ("+CIT.pillar+"; "+CIT.tdm+").");
       }
       return finish(R,E,P,{retina:retinaActive,chor:choroidActive,vit:vitActive,domains:domains,highRisk:highRisk,tier:tier});
     }
     // adequate or high level: pharmacodynamic failure
-    R.gates.push({t:"Livello adeguato", x:"Fallimento farmacodinamico: il bersaglio è sbagliato, non la dose. Per l'adalimumab esiste un effetto tetto sopra 8 ug per mL, l'escalation non ha razionale.", c:CIT.tdm});
+    R.gates.push({t:"Adequate level", x:"Pharmacodynamic failure: the target is wrong, not the dose. For adalimumab there is a ceiling effect above 8 ug per mL, escalation has no rationale.", c:CIT.tdm});
   }
 
   // pharmacodynamic failure (or TCZ / ABA) -> driver based
   if(triple){
-    R.stage="Step 5"; R.sub="Biologico più due convenzionali, attività persistente.";
-    R.recs.push({t:"Abatacept 125 mg sottocute settimanale", x:"Unico agente con miglioramento dello score ICGA in uno studio prospettico (p sotto 0.001), in monoterapia dopo washout. Popolazione non refrattaria (durata media 25.6 mesi). Neoplasie riportate durante il trial, causalità non stabilita. Off-label.", c:CIT.schau});
-    if(P.pseudo && unilateral) R.recs.push({t:"Impianto di fluocinolone", x:"Pseudofachico e asimmetrico. CME da 36 a 6 per cento a 12 mesi, ma 100 per cento con ipertono o chirurgia. Nel MUST a 7 anni la terapia sistemica batteva l'impianto di 7.2 lettere.", c:CIT.rush+"; "+CIT.must});
-    R.recs.push({t:"Non IVIg", x:"OR 1.27 sul CME (NS), OR 3.48 sulla recidiva.", c:CIT.fardeau});
+    R.stage="Step 5"; R.sub="Biologic plus two conventional agents, persistent activity.";
+    R.recs.push({t:"Abatacept 125 mg subcutaneous weekly", x:"The only agent with ICGA score improvement in a prospective study (p below 0.001), in monotherapy after washout. Non-refractory population (mean duration 25.6 months). Malignancies reported during the trial, causality not established. Off-label.", c:CIT.schau});
+    if(P.pseudo && unilateral) R.recs.push({t:"Fluocinolone implant", x:"Pseudophakic and asymmetric. CME from 36 to 6 percent at 12 months, but 100 percent with raised pressure or surgery. In MUST at 7 years systemic therapy beat the implant by 7.2 letters.", c:CIT.rush+"; "+CIT.must});
+    R.recs.push({t:"Not IVIg", x:"OR 1.27 on CME (NS), OR 3.48 on relapse.", c:CIT.fardeau});
     R.noteLines.push("Persistent activity on "+bioEn+" with two conventional agents at adequate exposure. Options at this level are abatacept 125 mg subcutaneously weekly, the only agent with a significant ICGA score improvement in a prospective trial ("+CIT.schau+", off label), "+(P.pseudo&&unilateral?"or a fluocinolone acetonide implant given pseudophakia and asymmetric disease ("+CIT.rush+"), ":"")+"and JAK inhibition on protocol. Intravenous immunoglobulin is not supported ("+CIT.fardeau+").");
     return finish(R,E,P,{retina:retinaActive,chor:choroidActive,vit:vitActive,domains:domains,highRisk:highRisk,tier:tier});
   }
 
   if(choroidOnly || (choroidActive && !retinaActive)){
-    R.stage="Tripla: aggiungere il secondo convenzionale"; R.sub="Retina controllata dal biologico, coroide attiva.";
-    var addc = (P.imt==="csa"||P.imt==="tac") ? "Aggiungere micofenolato 1 g due volte al giorno" : "Aggiungere ciclosporina 2.5-3 mg per kg";
-    R.recs.push({t:addc, x:"Non cambiare biologico. Nessun anti-citochina ha effetto coroideale documentato: adalimumab lascia i dark dots invariati, tocilizumab non li migliora. Nella coorte MERSI 6 dei 59 quiescenti a 3 anni erano su infliximab piu ciclosporina piu micofenolato.", c:CIT.alsaddi+"; "+CIT.berlin+"; "+CIT.you});
-    R.recs.push({t:"Se fallisce la tripla", x:"Abatacept (Step 5), unico con ICGA score significativo in prospettico.", c:CIT.schau});
-    R.noteLines.push("Retinal compartment controlled on "+bioEn+" with adequate exposure while choroidal activity persists on ICGA. The biologic is continued and the conventional backbone is completed with "+(addc.indexOf("micofenolato")>=0?"mycophenolate mofetil 1 g twice daily":"cyclosporine A 2.5 to 3 mg per kg daily")+", since anti cytokine agents have no documented effect on the choroidal stroma ("+CIT.alsaddi+"; "+CIT.berlin+") and triple therapy with infliximab, cyclosporine and mycophenolate accounted for 6 of 59 patients quiescent at 3 years ("+CIT.you+"). Repeat ICGA and choroidal thickness at 6 months; abatacept is the next option if activity persists ("+CIT.schau+").");
+    R.stage="Triple: add the second conventional agent"; R.sub="Retina controlled by the biologic, choroid active.";
+    var addc = (P.imt==="csa"||P.imt==="tac") ? "Add mycophenolate 1 g twice daily" : "Add cyclosporine 2.5-3 mg per kg";
+    R.recs.push({t:addc, x:"Do not change the biologic. No anti-cytokine agent has a documented choroidal effect: adalimumab leaves the dark dots unchanged, tocilizumab does not improve them. In the MERSI cohort 6 of the 59 quiescent at 3 years were on infliximab plus cyclosporine plus mycophenolate.", c:CIT.alsaddi+"; "+CIT.berlin+"; "+CIT.you});
+    R.recs.push({t:"If triple therapy fails", x:"Abatacept (Step 5), the only agent with a significant ICGA score in a prospective study.", c:CIT.schau});
+    R.noteLines.push("Retinal compartment controlled on "+bioEn+" with adequate exposure while choroidal activity persists on ICGA. The biologic is continued and the conventional backbone is completed with "+(addc.indexOf("mycophenolate")>=0?"mycophenolate mofetil 1 g twice daily":"cyclosporine A 2.5 to 3 mg per kg daily")+", since anti cytokine agents have no documented effect on the choroidal stroma ("+CIT.alsaddi+"; "+CIT.berlin+") and triple therapy with infliximab, cyclosporine and mycophenolate accounted for 6 of 59 patients quiescent at 3 years ("+CIT.you+"). Repeat ICGA and choroidal thickness at 6 months; abatacept is the next option if activity persists ("+CIT.schau+").");
     return finish(R,E,P,{retina:retinaActive,chor:choroidActive,vit:vitActive,domains:domains,highRisk:highRisk,tier:tier});
   }
 
@@ -524,22 +525,22 @@ function biologicByDriver(R,P,A){
   var cur = A.current||"none";
   var steroidDep = P.pred>10;
   if((A.cme||steroidDep) && cur!=="tcz"){
-    R.stage = cur==="none" ? "Step 4: tocilizumab" : "Switch a tocilizumab"; R.sub="Driver: CME o steroide-dipendenza.";
-    R.recs.push({t:"Tocilizumab 8 mg per kg endovena ogni 4 settimane", x:"Prednisone 5.0 contro 12.7 (anti-TNF) e 22.7 (MMF) negli stessi pazienti. Recidiva CME 10.5 per cento, OR 0.06, ma su 2 eventi in 19. Nessun effetto coroideale dimostrato.", c:CIT.goup+"; "+CIT.fardeau+"; "+CIT.berlin});
+    R.stage = cur==="none" ? "Step 4: tocilizumab" : "Switch to tocilizumab"; R.sub="Driver: CME or steroid dependence.";
+    R.recs.push({t:"Tocilizumab 8 mg per kg intravenous every 4 weeks", x:"Prednisone 5.0 versus 12.7 (anti-TNF) and 22.7 (MMF) in the same patients. CME relapse 10.5 percent, OR 0.06, but on 2 events in 19. No choroidal effect demonstrated.", c:CIT.goup+"; "+CIT.fardeau+"; "+CIT.berlin});
     R.noteLines.push((cur==="none"?"Failure of dual conventional therapy":"Pharmacodynamic failure of "+cur)+" with macular oedema or steroid dependence as the driver. Tocilizumab 8 mg per kg intravenously every 4 weeks: mean prednisone 5.0 mg daily versus 12.7 on anti TNF and 22.7 on mycophenolate in sequentially treated patients ("+CIT.goup+"), and the lowest macular oedema recurrence of any agent ("+CIT.fardeau+"). No choroidal effect is documented ("+CIT.berlin+").");
   }else if(A.retina && (cur==="ada2")){
-    R.stage="Adalimumab settimanale o infliximab"; R.sub="Vasculite retinica attiva con livello adeguato.";
-    R.recs.push({t:"Settimanale prima dello switch", x:"La vasculite retinica attiva è il predittore di successo dell'escalation (HR 3.73). In alternativa infliximab: controllo 88.9 per cento a 1 anno, 27 per cento di sospensioni per eventi avversi.", c:CIT.pillar+"; "+CIT.art});
+    R.stage="Weekly adalimumab or infliximab"; R.sub="Active retinal vasculitis with adequate level.";
+    R.recs.push({t:"Weekly before switching", x:"Active retinal vasculitis is the predictor of escalation success (HR 3.73). Alternatively infliximab: control 88.9 percent at 1 year, 27 percent discontinuation for adverse events.", c:CIT.pillar+"; "+CIT.art});
     R.noteLines.push("Active retinal vasculitis on adalimumab every 2 weeks with adequate exposure. Weekly dosing is attempted first, since active retinal vasculitis predicts escalation success ("+CIT.pillar+"), with infliximab as the alternative ("+CIT.art+").");
   }else if(cur==="none"){
-    R.stage="Step 4: infliximab"; R.sub="Fallimento della combinazione duale, serve controllo completo.";
-    R.recs.push({t:"Infliximab 4-5 mg per kg, settimane 0-2-6 poi ogni 4-8", x:"Controllo 81.8 per cento a 6 mesi, 88.9 a 1 anno, steroid-sparing 100 per cento. Mediana al controllo 125 giorni. 27.3 per cento sospende per eventi avversi (lupus, allergia, infezione fungina, neuropatia).", c:CIT.art});
-    R.recs.push({t:"Adalimumab come alternativa domiciliare", x:"Arresta il declino visivo ma 2 su 9 quiescenti a 1 anno; nessun effetto sul CME (OR 1.05). Sempre studiato tardi, ogni 2 settimane, senza dosaggi.", c:CIT.huis+"; "+CIT.fardeau});
+    R.stage="Step 4: infliximab"; R.sub="Dual combination failure, complete control needed.";
+    R.recs.push({t:"Infliximab 4-5 mg per kg, weeks 0-2-6 then every 4-8", x:"Control 81.8 percent at 6 months, 88.9 at 1 year, steroid sparing 100 percent. Median time to control 125 days. 27.3 percent discontinue for adverse events (lupus, allergy, fungal infection, neuropathy).", c:CIT.art});
+    R.recs.push({t:"Adalimumab as the home-administered alternative", x:"Halts visual decline but 2 of 9 quiescent at 1 year; no effect on CME (OR 1.05). Always studied late, every 2 weeks, without drug levels.", c:CIT.huis+"; "+CIT.fardeau});
     R.noteLines.push("Failure of dual conventional therapy at maximum dose. Infliximab 4 to 5 mg per kg at weeks 0, 2 and 6 then every 4 to 8 weeks achieved control of inflammation in 88.9 percent at 1 year with a median time to control of 125 days, at the cost of discontinuation for adverse events in 27.3 percent ("+CIT.art+"). Adalimumab is the home administered alternative with a lower rate of complete quiescence ("+CIT.huis+").");
   }else{
-    R.stage="Switch di classe"; R.sub="Fallimento farmacodinamico di "+cur+".";
-    var alt = cur==="ifx" ? "Tocilizumab se CME o steroide-dipendenza, altrimenti abatacept" : cur==="tcz" ? "Infliximab se vasculite retinica, abatacept se coroide" : "Infliximab o abatacept";
-    R.recs.push({t:alt, x:"Scegliere per driver e compartimento, non per gerarchia.", c:CIT.goup+"; "+CIT.schau});
+    R.stage="Class switch"; R.sub="Pharmacodynamic failure of "+cur+".";
+    var alt = cur==="ifx" ? "Tocilizumab if CME or steroid dependence, otherwise abatacept" : cur==="tcz" ? "Infliximab if retinal vasculitis, abatacept if choroid" : "Infliximab or abatacept";
+    R.recs.push({t:alt, x:"Choose by driver and compartment, not by hierarchy.", c:CIT.goup+"; "+CIT.schau});
     R.noteLines.push("Pharmacodynamic failure of "+cur+" with adequate exposure. Switch of mechanism chosen by compartment: "+alt.toLowerCase()+" ("+CIT.goup+"; "+CIT.schau+").");
   }
 }
@@ -558,7 +559,7 @@ function regimenName(P){var r=agentName(P.imt);if(P.imt2!=="none")r+=" plus "+ag
 
 function finish(R,E,P,A){
   // monitoring line always appended
-  R.recs.push({t:"Monitoraggio", x:"Campo visivo ed ERG ogni 6 mesi non sono negoziabili. CCT in EDI ogni 6 mesi segue la coroide fra due ICG (si muove con lo score ICGA, p 0.0011). FA e ICGA a ogni step-down.", c:CIT.you+"; "+CIT.schau});
+  R.recs.push({t:"Monitoring", x:"Visual field and ERG every 6 months are not negotiable. CCT on EDI every 6 months follows the choroid between two ICGs (it moves with the ICGA score, p 0.0011). FA and ICGA at every step-down.", c:CIT.you+"; "+CIT.schau});
   // note assembly
   var head = "Birdshot chorioretinopathy. HLA-A29 "+(P.hla==="pos"?"positive":P.hla==="neg"?"negative":"pending")+". "
     + "Retinal compartment "+(A.retina?"active":"quiet")+", choroidal compartment "+(A.chor?"active on ICGA":"quiet or indeterminate")+", vitreous "+(A.vit?"active":"quiet")+". "
@@ -588,14 +589,14 @@ function render(R){
   h+='<div class="chips">'+R.chips.map(function(c){return '<span class="chip '+c.c+'">'+esc(c.t)+'</span>';}).join("")+'</div>';
   R.stops.forEach(function(s){h+='<div class="stop"><strong>'+esc(s.t)+'</strong><div>'+esc(s.x)+'</div>'+(s.c?'<div class="c" style="font-size:12px;color:var(--muted);margin-top:4px">'+esc(s.c)+'</div>':'')+'</div>';});
   R.gates.forEach(function(s){h+='<div class="gate"><strong>'+esc(s.t)+'</strong><div>'+esc(s.x)+'</div>'+(s.c?'<div style="font-size:12px;color:var(--muted);margin-top:4px">'+esc(s.c)+'</div>':'')+'</div>';});
-  h+='<h2>Passo successivo</h2><ul class="ledger">'+R.recs.map(function(r){return '<li><p class="t">'+esc(r.t)+'</p><p class="x">'+esc(r.x)+'</p>'+(r.c?'<span class="c">'+esc(r.c)+'</span>':'')+'</li>';}).join("")+'</ul>';
-  h+='<h2>Nota per OSCAR</h2><div class="note" id="notebox">'+esc(R.note)+'</div><button id="copy">Copia la nota</button>';
-  h+='<p class="foot">Sintesi di coorti retrospettive e di un trial prospettico su 15 pazienti. Nessuno step o cut-off è validato prospetticamente. Trattare fino alla quiescenza ICGA non ha dimostrato di migliorare il campo visivo a 10 anni. Non sostituisce il giudizio clinico. Nulla viene salvato.</p>';
+  h+='<h2>Next step</h2><ul class="ledger">'+R.recs.map(function(r){return '<li><p class="t">'+esc(r.t)+'</p><p class="x">'+esc(r.x)+'</p>'+(r.c?'<span class="c">'+esc(r.c)+'</span>':'')+'</li>';}).join("")+'</ul>';
+  h+='<h2>Note for the chart</h2><div class="note" id="notebox">'+esc(R.note)+'</div><button id="copy">Copy the note</button>';
+  h+='<p class="foot">A synthesis of retrospective cohorts and one prospective trial of 15 patients. No step or cut-off is prospectively validated. Treating to ICGA quiescence has not been shown to improve the visual field at 10 years. It does not replace clinical judgement. Nothing is stored.</p>';
   var box=document.getElementById("result"); box.innerHTML=h;
   document.getElementById("copy").addEventListener("click",function(){
     var t=document.getElementById("notebox").textContent;
     var b=this;
-    function done(ok){b.textContent=ok?"Copiata":"Copia non riuscita, seleziona e copia a mano";setTimeout(function(){b.textContent="Copia la nota";},1800);}
+    function done(ok){b.textContent=ok?"Copied":"Copy failed, select and copy by hand";setTimeout(function(){b.textContent="Copy the note";},1800);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}
     else{done(false);}
   });
@@ -607,13 +608,18 @@ document.getElementById("fab").addEventListener("click",function(){document.getE
 document.getElementById("reset").addEventListener("click",function(){
   document.querySelectorAll("select").forEach(function(s){s.selectedIndex=0;});
   document.querySelectorAll("input").forEach(function(i){i.value=i.id==="months_dx"?"12":(i.type==="number"?"0":"");});
-  document.getElementById("result").innerHTML='<div class="empty">Compila i campi e premi "Calcola il passo successivo".</div>';
+  document.getElementById("result").innerHTML='<div class="empty">Fill in the fields and press "Calculate next step".</div>';
   window.scrollTo({top:0,behavior:"smooth"});
 });
 document.getElementById("copyod").addEventListener("click",function(){
   EYE_FIELDS.forEach(function(f){var a=document.getElementById("od_"+f[0]),b=document.getElementById("os_"+f[0]);if(a&&b)b.value=a.value;});
 });
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
 </script>
 </body>
 </html>
