@@ -1,0 +1,30 @@
+{
+  "name": "Birdshot stepladder",
+  "short_name": "Birdshot",
+  "description": "Evidence-based stepladder decision support for birdshot chorioretinopathy immunosuppression. Educational tool for ophthalmologists, not a medical device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#002856",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "bscr_icon_180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "bscr_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "bscr_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
