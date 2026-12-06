@@ -1,4 +1,4 @@
-const CACHE = 'bscr-v1';
+const CACHE = 'bscr-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './bscr_icon.svg', './bscr_icon_180.png', './bscr_icon_512.png'];
 
 self.addEventListener('install', e => {
