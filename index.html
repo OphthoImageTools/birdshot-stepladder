@@ -108,12 +108,12 @@ button:disabled{opacity:.5;cursor:default}
 <header>
   <h1>Birdshot stepladder</h1>
   <p>Enter the findings per eye and the current therapy. The decision is per patient. Nothing is stored: the data disappear when the page is closed. A synthesis of retrospective evidence, not a guideline and not a medical device. Educational tool for ophthalmologists: it does not replace clinical judgement and must not be used to decide on a patient without direct examination.</p>
-  <p style="font-size:12px;margin-top:4px">Francesco Pichi, MD, University of Toronto. Version of 5 December 2026. Sources and limitations at the bottom of the result.</p>
+  <p style="font-size:12px;margin-top:4px">Francesco Pichi, MD, University of Toronto. Version of 6 December 2026. Sources and limitations at the bottom of the result.</p>
 </header>
 
 <div class="install" id="install"><span id="installText"></span><button id="installBtn" style="display:none">Install</button><button class="dismiss" id="installDismiss" aria-label="Dismiss">Close</button></div>
 
-<main>
+<main autocomplete="off">
 <div class="inputs">
 
 <section>
@@ -122,15 +122,15 @@ button:disabled{opacity:.5;cursor:default}
     <label>HLA-A29
       <select id="hla"><option value="pos">positive</option><option value="neg">negative</option><option value="pending">pending</option></select></label>
     <label>Months since diagnosis
-      <input type="number" id="months_dx" min="0" step="1" value="12"></label>
+      <input type="number" id="months_dx" min="0" step="1" placeholder="0"></label>
     <label>Symptom-to-first-treatment delay over 24 months
       <select id="delay24"><option value="n">no</option><option value="y">yes</option></select></label>
     <label>Masquerades excluded (lymphoma, infection)
       <select id="masq"><option value="na">not applicable</option><option value="y">yes</option><option value="n">no</option></select></label>
     <label>Current prednisone, mg per day
-      <input type="number" id="pred" min="0" step="0.5" value="0"></label>
+      <input type="number" id="pred" min="0" step="0.5" placeholder="0"></label>
     <label>Months of documented steroid-free quiescence
-      <input type="number" id="qmonths" min="0" step="1" value="0"></label>
+      <input type="number" id="qmonths" min="0" step="1" placeholder="0"></label>
     <label>Prior ICGA available for comparison
       <select id="icga_prior"><option value="y">yes</option><option value="n">no</option></select></label>
     <label>Patient willing to escalate therapy
@@ -150,11 +150,11 @@ button:disabled{opacity:.5;cursor:default}
     <label>At maximum tolerated dose
       <select id="imt_max"><option value="y">yes</option><option value="n">no</option></select></label>
     <label>Months on this agent at this dose
-      <input type="number" id="imt_months" min="0" step="1" value="0"></label>
+      <input type="number" id="imt_months" min="0" step="1" placeholder="0"></label>
     <label>Second conventional agent
       <select id="imt2"><option value="none">none</option><option value="csa">cyclosporine</option><option value="mmf">mycophenolate</option><option value="tac">tacrolimus</option><option value="mtx">methotrexate</option></select></label>
     <label>Months on the second agent
-      <input type="number" id="imt2_months" min="0" step="1" value="0"></label>
+      <input type="number" id="imt2_months" min="0" step="1" placeholder="0"></label>
   </div>
 </section>
 
@@ -164,7 +164,7 @@ button:disabled{opacity:.5;cursor:default}
     <label>Drug
       <select id="bio"><option value="none">none</option><option value="ada2">adalimumab every 2 weeks</option><option value="ada1">adalimumab weekly</option><option value="ifx">infliximab</option><option value="tcz">tocilizumab</option><option value="aba">abatacept</option></select></label>
     <label>Months on the biologic
-      <input type="number" id="bio_months" min="0" step="1" value="0"></label>
+      <input type="number" id="bio_months" min="0" step="1" placeholder="0"></label>
     <label>Trough level
       <select id="bio_level"><option value="unk">not measured</option><option value="low">low</option><option value="ok">adequate</option><option value="high">high</option></select></label>
     <label>Anti-drug antibodies
@@ -236,7 +236,7 @@ function buildEye(id, pfx){
       el=document.createElement("select");
       f[3].forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];el.appendChild(op);});
     }else{
-      el=document.createElement("input"); el.type="number";
+      el=document.createElement("input"); el.type="number"; el.autocomplete="off"; el.placeholder="0";
       var a=f[3]||{}; if(a.min!==undefined)el.min=a.min; if(a.max!==undefined)el.max=a.max; el.step=a.step||1;
     }
     el.id = pfx+"_"+f[0];
@@ -612,11 +612,20 @@ function render(R){
 
 document.getElementById("run").addEventListener("click",function(){render(assess());});
 document.getElementById("fab").addEventListener("click",function(){document.getElementById("result").scrollIntoView({behavior:"smooth"});});
-document.getElementById("reset").addEventListener("click",function(){
+function resetAll(scroll){
   document.querySelectorAll("select").forEach(function(s){s.selectedIndex=0;});
-  document.querySelectorAll("input").forEach(function(i){i.value=i.id==="months_dx"?"12":(i.type==="number"?"0":"");});
+  document.querySelectorAll("input").forEach(function(i){i.value="";});
   document.getElementById("result").innerHTML='<div class="empty">Fill in the fields and press "Calculate next step".</div>';
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(scroll) window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("reset").addEventListener("click",function(){resetAll(true);});
+// Always start blank: browsers restore form fields on reload or when an installed app is reopened.
+resetAll(false);
+window.addEventListener("pageshow",function(e){if(e.persisted)resetAll(false);});
+var hiddenAt=0;
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden"){hiddenAt=Date.now();}
+  else if(hiddenAt && Date.now()-hiddenAt>15*60*1000){resetAll(false);}
 });
 document.getElementById("copyod").addEventListener("click",function(){
   EYE_FIELDS.forEach(function(f){var a=document.getElementById("od_"+f[0]),b=document.getElementById("os_"+f[0]);if(a&&b)b.value=a.value;});
